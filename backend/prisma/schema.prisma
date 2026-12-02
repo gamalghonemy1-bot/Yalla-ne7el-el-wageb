@@ -70,6 +70,7 @@ model Child {
   childAssignments ChildAssignment[]
   createdAt        DateTime              @default(now())
   updatedAt        DateTime              @updatedAt
+
   @@index([classroomId])
 }
 
@@ -81,6 +82,7 @@ model ChildParentRelation {
   parent    Parent   @relation(fields: [parentId], references: [id], onDelete: Cascade)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
   @@unique([childId, parentId])
   @@index([parentId])
 }
@@ -92,6 +94,7 @@ model TeacherClassroom {
   classroom   Classroom @relation(fields: [classroomId], references: [id], onDelete: Cascade)
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
+
   @@id([teacherId, classroomId])
 }
 
@@ -112,6 +115,7 @@ model QuestionOption {
   isCorrect  Boolean  @default(false)
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
+
   @@index([questionId])
 }
 
@@ -127,6 +131,7 @@ model Assignment {
   childAssignments ChildAssignment[]
   createdAt        DateTime             @default(now())
   updatedAt        DateTime             @updatedAt
+
   @@index([classroomId])
 }
 
@@ -139,6 +144,7 @@ model AssignmentQuestion {
   question     Question   @relation(fields: [questionId], references: [id])
   createdAt    DateTime   @default(now())
   updatedAt    DateTime   @updatedAt
+
   @@unique([assignmentId, questionId])
 }
 
@@ -156,6 +162,7 @@ model ChildAssignment {
   answers      ChildAnswer[]
   createdAt    DateTime         @default(now())
   updatedAt    DateTime         @updatedAt
+
   @@unique([childId, assignmentId])
   @@index([assignmentId])
 }
@@ -170,6 +177,7 @@ model ChildAnswer {
   childAssignment   ChildAssignment @relation(fields: [childAssignmentId], references: [id], onDelete: Cascade)
   createdAt         DateTime        @default(now())
   updatedAt         DateTime        @updatedAt
+
   @@unique([childAssignmentId, questionId])
 }
 
@@ -180,5 +188,6 @@ model AuditLog {
   entity    String
   entityId  String?
   createdAt DateTime @default(now())
+
   @@index([userId])
 }
