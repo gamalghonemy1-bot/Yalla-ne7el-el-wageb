@@ -1,11 +1,23 @@
-generator client { provider = "prisma-client-js" }
+generator client {
+  provider = "prisma-client-js"
+}
+
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
-enum Role { ADMIN TEACHER PARENT }
-enum AssignmentStatus { PENDING IN_PROGRESS COMPLETED }
+enum Role {
+  ADMIN
+  TEACHER
+  PARENT
+}
+
+enum AssignmentStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
 
 model User {
   id           String   @id @default(uuid())
