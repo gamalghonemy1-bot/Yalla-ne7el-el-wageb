@@ -8,4 +8,4 @@ RUN npx prisma generate
 COPY backend/ .
 RUN npm run build
 EXPOSE 3000
-CMD ["sh", "-c", "npx prisma db push && (npx ts-node --transpile-only prisma/seed.ts || echo seed-skipped) && node dist/main"]
+CMD ["sh", "-c", "(npx prisma db push && npx ts-node --transpile-only prisma/seed.ts || echo SETUP-FAILED) & exec node dist/main"]
